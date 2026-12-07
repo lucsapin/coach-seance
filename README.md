@@ -71,28 +71,10 @@ son URL, ou un seul raccourci avec un menu A/B/C/D/E (recette ci-dessous).
 Si Raccourcis refuse d'ouvrir l'URL (la concaténation texte + variable produit
 du texte riche RTF), la méthode qui marche à coup sûr :
 
-- **Solution 0 (testée, recommandée)** : action **Texte** avec le champ
+- **Solution testée et recommandée** : action **Texte** avec le champ
   `https://lucsapin.github.io/coach-seance/?action=start&prog=` + la variable
-  « Élément sélectionné » → action **Convertir en URL** (Rechercher « convertir
-  en URL » dans la galerie d'actions) avec la sortie du Texte → action
-  **Ouvrir une URL** avec cette URL convertie.
-
-Sinon :
-
-- **Solution 1 (recommandée)** : remplacer « Ouvrir une URL » par une action
-  **URL** : protocole `https`, hôte `lucsapin.github.io`, chemin `coach-seance/`,
-  puis touche « Ajouter un paramètre d'URL » (ligne qui apparaît sous le chemin,
-  ou déplie l'action) : clé `action` = `start`, puis un second paramètre clé
-  `prog` = variable « Choisir dans la liste ». L'action URL fabrique un vrai
-  lien, puis « Ouvrir une URL » avec cette sortie.
-- **Solution 1 bis (plus simple)** : action **Texte** dont le champ contient
-  `https://lucsapin.github.io/coach-seance/?action=start&prog=` suivi de la
-  variable de la liste, puis « Ouvrir une URL » avec la sortie de l'action
-  Texte (texte brut = URL valide).
-  une URL » : le champ contient `https://lucsapin.github.io/coach-seance/?action=start&prog=`
-  + la variable. La sortie de l'action Texte est du texte brut, accepté comme URL.
-- **Solution 3 (sans variable)** : ignorer la liste et prévoir 5 blocs « Si le
-  choix = A/B/C/D/E » avec chacun une URL écrite en dur — aucun formatage, ça marche à coup sûr.
+  « Élément sélectionné » → action **URL** (Rechercher « URL » dans la galerie d'actions) 
+  avec la sortie du Texte → action **Ouvrir une URL** avec cette URL.
 
 Les séances importées en JSON (clé personnalisée) sont aussi acceptables dans
 `prog`.
