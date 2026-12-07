@@ -34,7 +34,28 @@ Ouvrir l'app Shortcuts → nouveau raccourci → action « Ouvrir une URL » ave
 https://lucsapin.github.io/coach-seance/?action=start&prog=A
 ```
 
-Actions disponibles : `start`, `pause`, `next` ; paramètre `prog` = A à E.
+Actions disponibles : `start`, `pause`, `next`.
+
+### Choisir quelle séance lancer
+
+C'est le paramètre `prog` à la fin de l'URL qui décide (A par défaut dans
+l'exemple ci-dessus). Il suffit de changer la lettre :
+
+| Séance | URL |
+|---|---|
+| A · KB + PDC | `?action=start&prog=A` |
+| B · KB + PDC | `?action=start&prog=B` |
+| C · Poids du corps | `?action=start&prog=C` |
+| D · Kettlebell | `?action=start&prog=D` |
+| E · Rééduc genou | `?action=start&prog=E` |
+
+Astuce : créer **un raccourci par séance** (ex. « Lance séance B ») avec chacun
+son URL, ou un seul raccourci avec une action « Choisir dans une liste » qui
+propose A/B/C/D/E et ouvre l'URL correspondante.
+
+Les séances importées en JSON (clé personnalisée) sont aussi acceptables dans
+`prog`.
+
 Dire « Dis Siri, lance ma séance » au raccourci nommé ainsi.
 
 ## Ajouter la séance à l'app Santé
