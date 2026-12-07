@@ -66,6 +66,22 @@ son URL, ou un seul raccourci avec un menu A/B/C/D/E (recette ci-dessous).
    variable « Résultat de la liste » (le raccourci colle A/B/C/D/E derrière).
 4. « Exécuter » pour tester, puis « Dis Siri, coach séance ».
 
+### Erreur « conversion de format RTF en URL »
+
+Si Raccourcis refuse d'ouvrir l'URL (la concaténation texte + variable produit
+du texte riche RTF) :
+
+- **Solution 1 (recommandée)** : remplacer « Ouvrir une URL » par une action
+  **URL** : hôte `lucsapin.github.io`, chemin `coach-seance/`, puis « Ajouter
+  un paramètre d'URL » : `action` = `start` et `prog` = variable « Résultat de
+  la liste ». L'action URL fabrique un vrai lien, puis « Ouvrir une URL » avec
+  cette sortie.
+- **Solution 2** : intercaler une action **Texte** entre la liste et « Ouvrir
+  une URL » : le champ contient `https://lucsapin.github.io/coach-seance/?action=start&prog=`
+  + la variable. La sortie de l'action Texte est du texte brut, accepté comme URL.
+- **Solution 3 (sans variable)** : ignorer la liste et prévoir 5 blocs « Si le
+  choix = A/B/C/D/E » avec chacun une URL écrite en dur — aucun formatage, ça marche à coup sûr.
+
 Les séances importées en JSON (clé personnalisée) sont aussi acceptables dans
 `prog`.
 
