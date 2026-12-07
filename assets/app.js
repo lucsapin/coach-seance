@@ -31,7 +31,7 @@
   function save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        session, idx, done: [...done], autoMode, soundOn, theme, timings
+        session, idx, done: [...done], autoMode, soundOn, theme, timings, sessionStartedAt
       }));
     } catch (e) {}
   }
@@ -51,6 +51,7 @@
           if (s.timings && typeof s.timings.work === "number" && typeof s.timings.rest === "number") {
             timings = { work: s.timings.work, rest: s.timings.rest };
           }
+          if (typeof s.sessionStartedAt === "number") sessionStartedAt = s.sessionStartedAt;
         }
       }
     } catch (e) {}
@@ -165,8 +166,8 @@
         done.add(idx);
         if (autoMode && idx < list().length - 1) {
           idx++;
-          startTimer(); // enchaînement automatique
-          return;
+          // ne jamais lancer de chrono sur l'étape "Séance terminée"
+          if (currentStep().kind !== "done") { startTimer(); return; }
         }
         render(); save();
         return;
@@ -205,9 +206,13 @@
   // --- Synthèse de fin de séance ----------------------------------------------
 
   function showSummary() {
-    if (summaryShown || !sessionStartedAt) return;
+    if (summaryShown) return;
     summaryShown = true;
-    const elapsed = Math.round((Date.now() - sessionStartedAt) / 1000);
+    // Si la séance a été reprise en cours (sessionStartedAt inconnu), on estime
+    // la durée comme la somme des durées des étapes : la synthèse s'affiche toujours.
+    const elapsed = sessionStartedAt
+      ? Math.round((Date.now() - sessionStartedAt) / 1000)
+      : list().slice(0, -1).reduce((acc, s) => acc + stepSeconds(s), 0);
     lastElapsedMin = Math.max(1, Math.round(elapsed / 60));
     const n = list().length - 1;
     const date = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
