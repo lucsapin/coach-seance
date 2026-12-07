@@ -50,8 +50,21 @@ l'exemple ci-dessus). Il suffit de changer la lettre :
 | E · Rééduc genou | `?action=start&prog=E` |
 
 Astuce : créer **un raccourci par séance** (ex. « Lance séance B ») avec chacun
-son URL, ou un seul raccourci avec une action « Choisir dans une liste » qui
-propose A/B/C/D/E et ouvre l'URL correspondante.
+son URL, ou un seul raccourci avec un menu A/B/C/D/E (recette ci-dessous).
+
+### Raccourci avec menu de choix (A/B/C/D/E)
+
+1. App **Raccourcis** → « + » → nommer le raccourci (ex. « Coach Séance »)
+2. Action **Choisir dans une liste** → saisir les 5 éléments : `A`, `B`, `C`, `D`, `E`
+3. Sous chaque élément (ou via une action **Si** par choix), action
+   **Ouvrir une URL** avec :
+   - choix A → `https://lucsapin.github.io/coach-seance/?action=start&prog=A`
+   - choix B → `...?action=start&prog=B` (idem C, D, E)
+
+   Version compacte : une seule action **Ouvrir une URL** avec l'URL
+   `https://lucsapin.github.io/coach-seance/?action=start&prog=` suivie de la
+   variable « Résultat de la liste » (le raccourci colle A/B/C/D/E derrière).
+4. « Exécuter » pour tester, puis « Dis Siri, coach séance ».
 
 Les séances importées en JSON (clé personnalisée) sont aussi acceptables dans
 `prog`.
