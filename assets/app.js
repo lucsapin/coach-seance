@@ -3,6 +3,25 @@
   const STORAGE_KEY = "coach-seance-state-v1";
   const PROGRAMS_KEY = "coach-seance-programs-v1";
   const DEFAULT_TIMINGS = { work: 40, rest: 45 };
+  const APP_VERSION = "1.3.0"; // doit correspondre à version.txt
+
+  // Anti-cache iOS : si le site déployé est plus récent que la version en cache,
+  // on purge tous les caches et on recharge.
+  async function checkVersion() {
+    try {
+      const res = await fetch("version.txt", { cache: "no-store" });
+      const v = (await res.text()).trim();
+      if (v && v !== APP_VERSION) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        location.reload(true);
+      }
+    } catch (e) {}
+  }
 
   let session = "A";
   let idx = 0;
@@ -422,4 +441,5 @@
   applyTheme();
   render();
   handleUrlActions();
+  checkVersion();
 })();
