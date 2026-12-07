@@ -69,7 +69,15 @@ son URL, ou un seul raccourci avec un menu A/B/C/D/E (recette ci-dessous).
 ### Erreur « conversion de format RTF en URL »
 
 Si Raccourcis refuse d'ouvrir l'URL (la concaténation texte + variable produit
-du texte riche RTF) :
+du texte riche RTF), la méthode qui marche à coup sûr :
+
+- **Solution 0 (testée, recommandée)** : action **Texte** avec le champ
+  `https://lucsapin.github.io/coach-seance/?action=start&prog=` + la variable
+  « Élément sélectionné » → action **Convertir en URL** (Rechercher « convertir
+  en URL » dans la galerie d'actions) avec la sortie du Texte → action
+  **Ouvrir une URL** avec cette URL convertie.
+
+Sinon :
 
 - **Solution 1 (recommandée)** : remplacer « Ouvrir une URL » par une action
   **URL** : protocole `https`, hôte `lucsapin.github.io`, chemin `coach-seance/`,
