@@ -72,11 +72,15 @@ Si Raccourcis refuse d'ouvrir l'URL (la concaténation texte + variable produit
 du texte riche RTF) :
 
 - **Solution 1 (recommandée)** : remplacer « Ouvrir une URL » par une action
-  **URL** : hôte `lucsapin.github.io`, chemin `coach-seance/`, puis « Ajouter
-  un paramètre d'URL » : `action` = `start` et `prog` = variable « Résultat de
-  la liste ». L'action URL fabrique un vrai lien, puis « Ouvrir une URL » avec
-  cette sortie.
-- **Solution 2** : intercaler une action **Texte** entre la liste et « Ouvrir
+  **URL** : protocole `https`, hôte `lucsapin.github.io`, chemin `coach-seance/`,
+  puis touche « Ajouter un paramètre d'URL » (ligne qui apparaît sous le chemin,
+  ou déplie l'action) : clé `action` = `start`, puis un second paramètre clé
+  `prog` = variable « Choisir dans la liste ». L'action URL fabrique un vrai
+  lien, puis « Ouvrir une URL » avec cette sortie.
+- **Solution 1 bis (plus simple)** : action **Texte** dont le champ contient
+  `https://lucsapin.github.io/coach-seance/?action=start&prog=` suivi de la
+  variable de la liste, puis « Ouvrir une URL » avec la sortie de l'action
+  Texte (texte brut = URL valide).
   une URL » : le champ contient `https://lucsapin.github.io/coach-seance/?action=start&prog=`
   + la variable. La sortie de l'action Texte est du texte brut, accepté comme URL.
 - **Solution 3 (sans variable)** : ignorer la liste et prévoir 5 blocs « Si le
