@@ -3,69 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Coach Séance A/B - Chrono</title>
+    <title>Coach Séance - Chrono</title>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Coach Séance" />
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='78' font-size='72' text-anchor='middle' fill='%23f97316' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3Ctext x='90' y='152' font-size='64' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ctext x='90' y='118' font-size='96' text-anchor='middle' fill='%23f97316' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E" />
     <style>
-      :root {
-        font-family: Inter, system-ui, sans-serif;
-        color: #111827;
-        background: #0f172a;
-      }
+      :root { font-family: Inter, system-ui, sans-serif; color: #f1f5f9; background: #0f172a; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         min-height: 100vh;
         background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-        color: #f1f5f9;
-        display: flex;
-        justify-content: center;
-        padding: 16px;
+        display: flex; justify-content: center; padding: 16px;
       }
       .app { width: 100%; max-width: 520px; }
 
-      /* Sélecteur */
-      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
       .tab {
-        flex: 1;
-        padding: 14px;
-        border-radius: 12px;
-        border: 2px solid #334155;
-        background: transparent;
-        color: #94a3b8;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all .2s;
+        padding: 12px 6px; border-radius: 12px; border: 2px solid #334155;
+        background: transparent; color: #94a3b8; font-size: 15px; font-weight: 700;
+        cursor: pointer; transition: all .2s;
       }
       .tab.active { border-color: #f97316; background: #f97316; color: #0f172a; }
 
-      /* Carte exercice */
       .card {
-        background: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 12px;
+        background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+        padding: 20px; margin-bottom: 12px;
       }
       .block-label {
-        font-size: 12px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #f97316;
-        font-weight: 700;
-        margin-bottom: 10px;
+        font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+        color: #f97316; font-weight: 700; margin-bottom: 10px;
       }
       .ex-name { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
       .ex-detail { font-size: 15px; color: #94a3b8; margin-bottom: 16px; }
       .timer-display {
-        font-size: 72px;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-        text-align: center;
-        margin: 8px 0 20px;
-        letter-spacing: 2px;
+        font-size: 72px; font-weight: 800; font-variant-numeric: tabular-nums;
+        text-align: center; margin: 8px 0 20px; letter-spacing: 2px;
       }
       .timer-display.rest { color: #38bdf8; }
       .timer-display.work { color: #22c55e; }
@@ -74,82 +47,48 @@
 
       .btn-row { display: flex; gap: 10px; }
       .btn {
-        flex: 1;
-        padding: 14px;
-        border-radius: 12px;
-        border: none;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform .1s;
+        flex: 1; padding: 14px; border-radius: 12px; border: none;
+        font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .1s;
       }
       .btn:active { transform: scale(.97); }
       .btn-primary { background: #f97316; color: #0f172a; }
       .btn-ghost { background: #334155; color: #e2e8f0; }
       .btn:disabled { opacity: .4; cursor: not-allowed; }
 
-      /* Progression */
-      .progress-bar {
-        height: 8px;
-        background: #334155;
-        border-radius: 4px;
-        overflow: hidden;
-        margin-bottom: 20px;
-      }
-      .progress-fill {
-        height: 100%;
-        background: #f97316;
-        border-radius: 4px;
-        transition: width .3s;
-      }
+      .progress-bar { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+      .progress-fill { height: 100%; background: #f97316; border-radius: 4px; transition: width .3s; }
 
-      /* Liste steps */
       .steps { list-style: none; margin-top: 16px; }
       .step {
-        padding: 12px;
-        border-radius: 10px;
-        margin-bottom: 6px;
-        background: #0f172a;
-        border-left: 4px solid #334155;
-        font-size: 15px;
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        color: #94a3b8;
+        padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; background: #0f172a;
+        border-left: 4px solid #334155; font-size: 14px; display: flex;
+        justify-content: space-between; gap: 8px; color: #94a3b8;
       }
-      .step small { color: #64748b; }
-      .step.current {
-        border-left-color: #22c55e;
-        background: #14532d;
-        color: #f1f5f9;
-        font-weight: 600;
-      }
-      .step.done {
-        border-left-color: #475569;
-        color: #475569;
-        text-decoration: line-through;
-      }
+      .step small { color: #64748b; white-space: nowrap; }
+      .step.current { border-left-color: #22c55e; background: #14532d; color: #f1f5f9; font-weight: 600; }
+      .step.done { border-left-color: #475569; color: #475569; text-decoration: line-through; }
 
       .hint { font-size: 13px; color: #64748b; margin-top: 10px; text-align: center; }
-      .soundToggle { margin-top: 14px; text-align: center; font-size: 13px; color: #94a3b8; }
-      .soundToggle button {
-        background: none; border: none; color: #38bdf8;
-        cursor: pointer; font-size: 13px; text-decoration: underline;
-      }
+      .row-toggles { display: flex; justify-content: space-between; margin-top: 14px; font-size: 13px; color: #94a3b8; }
+      .row-toggles button { background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 13px; text-decoration: underline; }
+      .row-toggles button.off { color: #64748b; }
     </style>
   </head>
   <body>
     <div class="app">
       <div class="tabs">
-        <button class="tab active" id="tabA">Séance A</button>
-        <button class="tab" id="tabB">Séance B</button>
+        <button class="tab active" data-prog="A">A · KB + PDC</button>
+        <button class="tab" data-prog="B">B · KB + PDC</button>
+        <button class="tab" data-prog="C">Poids du corps</button>
+        <button class="tab" data-prog="D">Kettlebell</button>
+        <button class="tab" data-prog="E">Rééduc genou</button>
       </div>
 
       <div class="card">
-        <div class="block-label" id="blockLabel">Bloc 1</div>
+        <div class="block-label" id="blockLabel"></div>
         <div class="ex-name" id="exName"></div>
         <div class="ex-detail" id="exDetail"></div>
-        <div class="timer-display idle" id="timer">00:45</div>
+        <div class="timer-display idle" id="timer">--:--</div>
         <div class="btn-row">
           <button class="btn btn-ghost" id="btnPrev">&larr; Préc.</button>
           <button class="btn btn-primary" id="btnMain">Démarrer</button>
@@ -162,65 +101,84 @@
         <div class="progress-bar"><div class="progress-fill" id="progress" style="width: 0%"></div></div>
         <ol class="steps" id="steps"></ol>
         <div class="hint" id="phaseHint"></div>
-        <div class="soundToggle">
-          <button id="btnSound">🔊 Bips activés</button>
+        <div class="row-toggles">
+          <button id="btnAuto">⚡ Enchaînement auto ON</button>
+          <button id="btnSound">🔊 Bips ON</button>
         </div>
       </div>
     </div>
 
     <script>
+      const REST = 45;
+      const WORK = 40; // fenêtre pour effectuer la série
+
+      // Construit un bloc en superset : n paires exA/exB, repos après chaque paire sauf la dernière
+      function pair(block, n, aName, aDetail, bName, bDetail, restSec) {
+        const steps = [];
+        for (let i = 1; i <= n; i++) {
+          const serie = n > 1 ? "Série " + i + " - " : "";
+          steps.push({ block, name: aName, detail: serie + aDetail, kind: "work", seconds: WORK });
+          steps.push({ block, name: bName, detail: serie + bDetail, kind: "work", seconds: WORK });
+          if (i < n) steps.push({ block, name: "Repos superset", detail: restSec + " s", kind: "rest", seconds: restSec });
+        }
+        return steps;
+      }
+
+      // Bloc simple : exercices seuls qui s'enchaînent (pas de vraie pause)
+      function single(block, name, detail, seconds) {
+        return [{ block, name, detail, kind: "work", seconds: seconds }];
+      }
+
+      const DONE_STEP = { block: "Fin", name: "Séance terminée", detail: "Étirements 2 min, hydratation", kind: "done" };
+
       const PROGRAMS = {
         A: [
-          { block: "Bloc 1", name: "Squat goblet", detail: "Kettlebell au buste - 4 x 8", kind: "work" },
-          { block: "Bloc 1", name: "Pompes", detail: "4 x 8-12", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Squat goblet", detail: "Série 2 - 8 reps", kind: "work" },
-          { block: "Bloc 1", name: "Pompes", detail: "Série 2 - 8-12 reps", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Squat goblet", detail: "Série 3 - 8 reps", kind: "work" },
-          { block: "Bloc 1", name: "Pompes", detail: "Série 3 - 8-12 reps", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Squat goblet", detail: "Série 4 - 8 reps", kind: "work" },
-          { block: "Bloc 1", name: "Pompes", detail: "Série 4 - 8-12 reps", kind: "work", lastOfPair: true },
-
-          { block: "Bloc 2", name: "Rowing kettlebell 1 bras", detail: "3 x 10 par bras", kind: "work" },
-          { block: "Bloc 2", name: "Fentes marchées", detail: "3 x 10 par jambe, kettlebell en main", kind: "work" },
-          { block: "Bloc 2", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 2", name: "Rowing kettlebell 1 bras", detail: "Série 2 - 10 par bras", kind: "work" },
-          { block: "Bloc 2", name: "Fentes marchées", detail: "Série 2 - 10 par jambe", kind: "work" },
-          { block: "Bloc 2", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 2", name: "Rowing kettlebell 1 bras", detail: "Série 3 - 10 par bras", kind: "work" },
-          { block: "Bloc 2", name: "Fentes marchées", detail: "Série 3 - 10 par jambe", kind: "work", lastOfPair: true },
-
-          { block: "Bloc 3", name: "Gainage", detail: "3 x 40 s, 20 s de repos", kind: "work" },
-          { block: "Bloc 3", name: "Élévations latérales", detail: "2 x 12-15, kettlebell ou charge légère", kind: "work" },
-          { block: "Bloc 3", name: "Séance terminée", detail: "Étirements 2 min, hydratation", kind: "done" }
+          ...pair("Bloc 1", 4, "Squat goblet", "8 reps, KB au buste", "Pompes", "8-12 reps"),
+          ...pair("Bloc 2", 3, "Rowing KB 1 bras", "10 reps par bras", "Fentes marchées", "10 reps par jambe, KB en main"),
+          ...single("Bloc 3", "Gainage", "3 x 40 s (20 s de micro-repos)", 160),
+          ...single("Bloc 3", "Élévations latérales", "2 x 12-15, KB ou charge légère", 80),
+          DONE_STEP
         ],
         B: [
-          { block: "Bloc 1", name: "Swing kettlebell", detail: "4 x 10", kind: "work" },
-          { block: "Bloc 1", name: "Développé militaire", detail: "4 x 6-8 par bras", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Swing kettlebell", detail: "Série 2 - 10 reps", kind: "work" },
-          { block: "Bloc 1", name: "Développé militaire", detail: "Série 2 - 6-8 par bras", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Swing kettlebell", detail: "Série 3 - 10 reps", kind: "work" },
-          { block: "Bloc 1", name: "Développé militaire", detail: "Série 3 - 6-8 par bras", kind: "work" },
-          { block: "Bloc 1", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 1", name: "Swing kettlebell", detail: "Série 4 - 10 reps", kind: "work" },
-          { block: "Bloc 1", name: "Développé militaire", detail: "Série 4 - 6-8 par bras", kind: "work", lastOfPair: true },
+          ...pair("Bloc 1", 4, "Swing kettlebell", "10 reps", "Développé militaire", "6-8 reps par bras"),
+          ...pair("Bloc 2", 3, "Tractions / Rows KB", "8-10 reps", "Squats bulgares", "8-10 reps par jambe, KB"),
+          ...single("Bloc 3", "Gainage latéral", "3 x 30 s par côté (micro-repos)", 200),
+          ...single("Bloc 3", "Curl + Triceps KB", "Superset : 2 x 12 chacun", 100),
+          DONE_STEP
+        ],
+        C: [
+          ...pair("Bloc 1", 4, "Squat poids du corps", "15 reps", "Pompes", "8-12 reps"),
+          ...pair("Bloc 2", 3, "Fentes alternées", "12 reps par jambe", "Rowing inversé / Superman", "12 reps (sous une table ou au sol)"),
+          ...single("Bloc 3", "Gainage", "3 x 40 s (20 s de micro-repos)", 160),
+          ...single("Bloc 3", "Dips sur chaise + Mountain climbers", "2 x 12 dips puis 20 climbers", 100),
+          DONE_STEP
+        ],
+        D: [
+          ...pair("Bloc 1", 4, "Swing kettlebell", "10 reps", "Squat goblet", "8 reps, KB au buste"),
+          ...pair("Bloc 2", 3, "Clean & Press", "5 reps par bras", "Rowing KB 1 bras", "10 reps par bras"),
+          ...pair("Bloc 3", 3, "Soulevé de terre sumo", "10 reps, KB au sol", "Gainage lateral KB", "30 s par côté"),
+          DONE_STEP
+        ],
+        E: [
+          // Échauffement poids du corps
+          { block: "Échauffement", name: "Vélo ou marche", detail: "5 min, allure douce, genoux lubrifiés", kind: "work", seconds: 300 },
+          { block: "Échauffement", name: "Mobilisation rotule", detail: "Glisse la rotule doucement gauche/droite et haut/bas, 30 s", kind: "work", seconds: 30 },
+          { block: "Échauffement", name: "Extensions de genou assis", detail: "10 extensions lentes, sans charge, pied relâché", kind: "work", seconds: 60 },
+          { block: "Échauffement", name: "Mini-squats", detail: "10 squats amplitude partielle, dos au mur si besoin", kind: "work", seconds: 60 },
+          { block: "Échauffement", name: "Marche sur place", detail: "1 min, appuis contrôlés, genou aligné sur le pied", kind: "work", seconds: 60 },
 
-          { block: "Bloc 2", name: "Tractions / Rows kettlebell", detail: "3 x 8-10", kind: "work" },
-          { block: "Bloc 2", name: "Squats bulgares", detail: "3 x 8-10 par jambe, kettlebell", kind: "work" },
-          { block: "Bloc 2", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 2", name: "Tractions / Rows kettlebell", detail: "Série 2 - 8-10", kind: "work" },
-          { block: "Bloc 2", name: "Squats bulgares", detail: "Série 2 - 8-10 par jambe", kind: "work" },
-          { block: "Bloc 2", name: "Repos superset", detail: "45 s après la paire", kind: "rest", seconds: 45 },
-          { block: "Bloc 2", name: "Tractions / Rows kettlebell", detail: "Série 3 - 8-10", kind: "work" },
-          { block: "Bloc 2", name: "Squats bulgares", detail: "Série 3 - 8-10 par jambe", kind: "work", lastOfPair: true },
+          // Renforcement machines, séries longues charges légères
+          { block: "Renforcement", name: "Presse à cuisses", detail: "3 x 15, charge légère, amplitude sans douleur, 45 s de pause entre séries", kind: "work", seconds: 240 },
+          { block: "Renforcement", name: "Leg extension", detail: "3 x 12, monte lent, redescent 3 s, sans verrouiller le genou en haut", kind: "work", seconds: 210 },
+          { block: "Renforcement", name: "Leg curl (ischio-jambiers)", detail: "3 x 12, ischios = stabilisateurs clés de la rotule", kind: "work", seconds: 210 },
+          { block: "Renforcement", name: "Abducteurs (machine ou bande)", detail: "3 x 15 par côté, gainage latéral de hanche", kind: "work", seconds: 210 },
 
-          { block: "Bloc 3", name: "Gainage latéral", detail: "3 x 30 s par côté", kind: "work" },
-          { block: "Bloc 3", name: "Curl + Triceps kettlebell", detail: "Superset : 2 x 12 chacun", kind: "work" },
-          { block: "Bloc 3", name: "Séance terminée", detail: "Étirements 2 min, hydratation", kind: "done" }
+          // Équilibre et proprioception
+          { block: "Équilibre", name: "Appui monopodal", detail: "3 x 30 s par jambe, yeux ouverts, genou légèrement fléchi", kind: "work", seconds: 200 },
+          { block: "Équilibre", name: "Appui monopodal, yeux fermés", detail: "3 x 20 s par jambe, à côté d'un support pour sécurité", kind: "work", seconds: 150 },
+          { block: "Équilibre", name: "Fentes très courtes", detail: "2 x 8 par jambe, petit pas, genou contrôlé", kind: "work", seconds: 120 },
+          { block: "Équilibre", name: "Calf raises", detail: "2 x 15, montées sur pointes, appui sur un mur", kind: "work", seconds: 90 },
+          DONE_STEP
         ]
       };
 
@@ -230,6 +188,7 @@
       let timerId = null;
       let remaining = 0;
       let running = false;
+      let autoMode = true;
       let soundOn = true;
       let audioCtx = null;
 
@@ -241,7 +200,8 @@
         return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
       }
 
-      function currentStep() { return PROGRAMS[session][idx]; }
+      function list() { return PROGRAMS[session]; }
+      function currentStep() { return list()[idx]; }
 
       function beep(freq, duration) {
         if (!soundOn) return;
@@ -263,14 +223,9 @@
         if (!silent) render();
       }
 
-      function startTimer() {
+      function startTimer(seconds) {
         const step = currentStep();
-        if (step.kind === "done") { next(); return; }
-        if (step.kind === "rest") {
-          remaining = step.seconds;
-        } else {
-          remaining = 30; // chrono de travail libre
-        }
+        remaining = seconds !== undefined ? seconds : step.seconds;
         running = true;
         beep(880, 0.15);
         timerId = setInterval(() => {
@@ -280,6 +235,11 @@
             stopTimer(true);
             beep(1000, 0.4);
             done.add(idx);
+            if (autoMode && idx < list().length - 1) {
+              idx++;
+              startTimer(); // enchaînement automatique
+              return;
+            }
             render();
             return;
           }
@@ -290,13 +250,11 @@
 
       function next() {
         stopTimer(true);
-        if (idx < PROGRAMS[session].length - 1) {
+        if (idx < list().length - 1) {
           done.add(idx);
           idx++;
-        } else {
-          done.add(idx);
-        }
-        render();
+          if (running) startTimer(); else render();
+        } else { done.add(idx); render(); }
       }
 
       function prev() {
@@ -305,10 +263,18 @@
         render();
       }
 
+      function switchSession(s) {
+        stopTimer(true);
+        session = s;
+        idx = 0;
+        done = new Set();
+        render();
+      }
+
       function render() {
         const step = currentStep();
-        $("tabA").classList.toggle("active", session === "A");
-        $("tabB").classList.toggle("active", session === "B");
+        document.querySelectorAll(".tab").forEach(t =>
+          t.classList.toggle("active", t.dataset.prog === session));
         $("blockLabel").textContent = step.block;
         $("exName").textContent = step.name;
         $("exDetail").textContent = step.detail;
@@ -323,44 +289,37 @@
           $("phaseHint").textContent = "Séance terminée. Cardio zone 2 un autre jour.";
         } else if (!running) {
           timerEl.classList.add("idle");
-          timerEl.textContent = step.kind === "rest" ? fmt(step.seconds) : "00:30";
+          timerEl.textContent = fmt(step.seconds);
           $("btnMain").textContent = "Démarrer";
           $("phaseHint").textContent = step.kind === "rest"
             ? "Repos : respire, prépare la paire suivante."
-            : "Fais tes reps en silence chrono, puis passe au suivant.";
+            : "Fenêtre de " + step.seconds + " s pour ta série. Termine avant ? Clique Suivant.";
         } else {
           timerEl.classList.add(step.kind === "rest" ? "rest" : "work");
           timerEl.textContent = fmt(remaining);
           $("btnMain").textContent = "Pause";
-          $("phaseHint").textContent = step.kind === "rest"
-            ? "Repos en cours..."
-            : "Chrono en cours. Reps terminées ? Clique Suivant.";
+          $("phaseHint").textContent = (autoMode ? "Auto : " : "") +
+            (step.kind === "rest" ? "Repos en cours..." : "Série en cours. Fin du chrono = étape suivante.");
         }
 
-        const list = PROGRAMS[session];
-        const stepsHtml = list.map((s, i) => {
+        $("steps").innerHTML = list().map((s, i) => {
           let cls = "step";
-          if (i < idx || (i === idx && done.has(i))) cls += " done";
+          if (i < idx || (i === idx && done.has(i) && !running)) cls += " done";
           else if (i === idx) cls += " current";
           return `<li class="${cls}"><span>${i + 1}. ${s.name}</span><small>${s.block.replace("Bloc ", "B")}</small></li>`;
         }).join("");
-        $("steps").innerHTML = stepsHtml;
 
-        $("progress").style.width = Math.round((idx / (list.length - 1)) * 100) + "%";
+        $("progress").style.width = Math.round((idx / (list().length - 1)) * 100) + "%";
         $("btnPrev").disabled = idx === 0;
-        $("btnNext").disabled = idx === list.length - 1;
+        $("btnNext").disabled = idx === list().length - 1;
+        $("btnAuto").textContent = "⚡ Enchaînement auto " + (autoMode ? "ON" : "OFF");
+        $("btnAuto").classList.toggle("off", !autoMode);
+        $("btnSound").textContent = soundOn ? "🔊 Bips ON" : "🔇 Bips OFF";
+        $("btnSound").classList.toggle("off", !soundOn);
       }
 
-      $("tabA").onclick = () => switchSession("A");
-      $("tabB").onclick = () => switchSession("B");
-
-      function switchSession(s) {
-        stopTimer(true);
-        session = s;
-        idx = 0;
-        done = new Set();
-        render();
-      }
+      document.querySelectorAll(".tab").forEach(t =>
+        t.onclick = () => switchSession(t.dataset.prog));
 
       $("btnMain").onclick = () => {
         if (currentStep().kind === "done") { switchSession(session); return; }
@@ -368,11 +327,8 @@
       };
       $("btnPrev").onclick = prev;
       $("btnNext").onclick = next;
-
-      $("btnSound").onclick = () => {
-        soundOn = !soundOn;
-        $("btnSound").textContent = soundOn ? "🔊 Bips activés" : "🔇 Bips coupés";
-      };
+      $("btnAuto").onclick = () => { autoMode = !autoMode; render(); };
+      $("btnSound").onclick = () => { soundOn = !soundOn; render(); };
 
       render();
     </script>
