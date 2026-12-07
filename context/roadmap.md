@@ -2,6 +2,7 @@
 
 ## Fait (v1.2)
 
+- [x] Bouton « Ajouter à Santé » en fin de séance → ouvre le raccourci Shortcuts `Coach Séance Santé` (option 1 validée, voir `decisions.md`)
 - [x] Mode sombre/clair (préférence système `prefers-color-scheme` + bascule manuelle persistée)
 - [x] Édition des temps de travail/repos via l'UI (sans toucher au code), persistés en localStorage
 - [x] Export/import d'une séance en JSON (avec validation)
@@ -15,7 +16,7 @@
 
 ## À y réfléchir
 
-- [ ] Intégration à l'app Santé (HealthKit) — voir l'analyse dans `decisions.md` : impossible nativement depuis une PWA, faisable seulement via un raccourci Shortcuts "Ajouter un entraînement"
+- (rien pour l'instant)
 
 ## Idées futures
 

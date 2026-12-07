@@ -18,6 +18,8 @@
   let wakeLock = null;
   let sessionStartedAt = null;
   let summaryShown = false;
+  let lastElapsedMin = 0;
+  const SHORTCUT_NAME = "Coach Séance Santé";
 
   const $ = (id) => document.getElementById(id);
 
@@ -203,6 +205,7 @@
     if (summaryShown || !sessionStartedAt) return;
     summaryShown = true;
     const elapsed = Math.round((Date.now() - sessionStartedAt) / 1000);
+    lastElapsedMin = Math.max(1, Math.round(elapsed / 60));
     const n = list().length - 1;
     const date = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
     $("summaryStats").innerHTML =
@@ -210,6 +213,17 @@
       `Durée totale : <strong>${fmt(elapsed)}</strong><br>` +
       `Étapes : <strong>${n}</strong> · Bips ${soundOn ? "ON" : "OFF"}`;
     $("summaryOverlay").hidden = false;
+  }
+
+  // Ouvre le raccourci Shortcuts "Coach Séance Santé" (option 1, validée) :
+  // une PWA ne peut pas écrire dans l'app Santé, le raccourci s'en charge.
+  function logToHealth() {
+    const input = `Séance ${session}, ${lastElapsedMin} min`;
+    const url = "shortcuts://x-callback-url/run-shortcut?name=" +
+      encodeURIComponent(SHORTCUT_NAME) +
+      "&input=" + encodeURIComponent(input) +
+      "&x-success=" + encodeURIComponent(location.origin + location.pathname);
+    window.location.href = url;
   }
 
   // --- Export / import JSON ---------------------------------------------------
@@ -384,6 +398,7 @@
   };
   $("btnCloseSummary").onclick = () => { $("summaryOverlay").hidden = true; };
   $("btnRestart").onclick = () => switchSession(session);
+  $("btnHealth").onclick = logToHealth;
 
   // --- Init -------------------------------------------------------------------
 

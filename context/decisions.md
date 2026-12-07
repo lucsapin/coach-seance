@@ -27,17 +27,21 @@ sans valeur.
 **Pourquoi** : à la salle, l'écran qui s'éteint mid-série est le pire défaut d'une
 app de chrono. `navigator.vibrate` est un fallback utile quand le son est coupé.
 
-## 2025-12 — Intégration à l'app Santé : analyse (pas d'implémentation)
+## 2025-12 — Intégration à l'app Santé : option 1 validée (raccourci Shortcuts)
 
-**Décision** : ne PAS intégrer HealthKit directement, documenter seulement.
+**Décision** : pas d'API HealthKit directe, mais un bouton « Ajouter à Santé » en
+fin de séance qui ouvre le raccourci Shortcuts `Coach Séance Santé` via
+`shortcuts://x-callback-url/run-shortcut?...&input=<durée>`.
 **Pourquoi** : HealthKit est une API native Swift/Objective-C. Une PWA ne peut ni
 lire ni écrire dans l'app Santé (aucune API web équivalente, Apple ne l'expose pas
-au navigateur). Les seules voies possibles depuis le web :
-1. Un **raccourci Shortcuts** « Ajouter un entraînement » déclenché manuellement
-   (ou via l'URL `?action=...`) après la séance — contournement acceptable.
-2. Une **vraie app native** (SwiftUI + HealthKit) qui partagerait les données —
-   hors scope du projet 100 % statique.
-**Recommandation** : rester sur l'option 1 si le besoin se confirme.
+au navigateur). Parmi les deux voies possibles, l'utilisateur a validé l'option 1 :
+1. ✅ **Raccourci Shortcuts** « Ajouter un entraînement » déclenché depuis le bouton
+   de synthèse (choisi).
+2. ❌ Une **vraie app native** (SwiftUI + HealthKit) — hors scope du projet 100 %
+   statique.
+**Mise en place** : recette dans le README (créer le raccourci nommé exactement
+`Coach Séance Santé`, action « Ajouter un entraînement » avec la durée passée en
+entrée).
 
 ## 2025-12 — Dossier `context/`
 

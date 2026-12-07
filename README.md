@@ -37,6 +37,22 @@ https://lucsapin.github.io/coach-seance/?action=start&prog=A
 Actions disponibles : `start`, `pause`, `next` ; paramètre `prog` = A à E.
 Dire « Dis Siri, lance ma séance » au raccourci nommé ainsi.
 
+## Ajouter la séance à l'app Santé
+
+En fin de séance, le bouton **❤️ Ajouter à Santé** ouvre l'app Raccourcis
+(une PWA ne peut pas écrire directement dans l'app Santé). Il faut créer une
+fois le raccourci suivant :
+
+1. Ouvrir l'app **Raccourcis** → créer un raccourci nommé exactement
+   `Coach Séance Santé`
+2. Action **Nombre** sur l'entrée du raccourci (pour extraire les minutes)
+3. Action **Ajouter un entraînement** (Santé) :
+   - Type : *Renforcement musculaire traditionnel*
+   - Durée : le résultat de l'action Nombre
+   - Date : maintenant
+
+Le bouton de synthèse passe alors la durée de la séance en entrée du raccourci.
+
 ## Structure
 
 ```
