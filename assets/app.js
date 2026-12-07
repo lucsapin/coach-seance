@@ -195,12 +195,17 @@
   function switchSession(s) {
     stopTimer(true);
     session = s;
+    resetProgress();
+    render(); save();
+  }
+
+  // Remet la séance en cours à zéro (sans changer de programme)
+  function resetProgress() {
     idx = 0;
     done = new Set();
     sessionStartedAt = null;
     summaryShown = false;
     $("summaryOverlay").hidden = true;
-    render(); save();
   }
 
   // --- Synthèse de fin de séance ----------------------------------------------
@@ -375,6 +380,7 @@
   };
   $("btnPrev").onclick = prev;
   $("btnNext").onclick = next;
+  $("btnStop").onclick = () => { stopTimer(true); resetProgress(); render(); save(); };
   $("btnAuto").onclick = () => { autoMode = !autoMode; render(); save(); };
   $("btnSound").onclick = () => { soundOn = !soundOn; render(); save(); };
   $("btnTheme").onclick = () => {
