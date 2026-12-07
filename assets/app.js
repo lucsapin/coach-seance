@@ -20,6 +20,9 @@
   let summaryShown = false;
   let lastElapsedMin = 0;
   const SHORTCUT_NAME = "Coach Séance Santé";
+  // shortcuts:// n'existe que sur iOS : le bouton Santé n'a de sens que là-bas
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   const $ = (id) => document.getElementById(id);
 
@@ -212,6 +215,7 @@
       `Séance <strong>${session}</strong> du ${date}<br>` +
       `Durée totale : <strong>${fmt(elapsed)}</strong><br>` +
       `Étapes : <strong>${n}</strong> · Bips ${soundOn ? "ON" : "OFF"}`;
+    $("btnHealth").style.display = isIOS ? "" : "none";
     $("summaryOverlay").hidden = false;
   }
 
