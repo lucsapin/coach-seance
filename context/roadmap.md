@@ -1,24 +1,22 @@
 # Roadmap
 
-## Fait (v1.1)
+## Fait (v1.2)
 
-- [x] Split du monolithe `index.html` en `assets/style.css` / `assets/programs.js` / `assets/app.js`
-- [x] PWA offline : `manifest.webmanifest` + `sw.js` (cache app shell)
-- [x] Persistance de l'état (séance, étape, options) dans `localStorage`
-- [x] Wake Lock : l'écran reste allumé pendant le chrono
-- [x] Vibration en plus des bips à la fin des étapes
-- [x] Correction de la grille des onglets (5 onglets sur 2 colonnes → auto-fit)
-- [x] Dossier `context/` (ce fichier, `project.md`, `decisions.md`)
+- [x] Mode sombre/clair (préférence système `prefers-color-scheme` + bascule manuelle persistée)
+- [x] Édition des temps de travail/repos via l'UI (sans toucher au code), persistés en localStorage
+- [x] Export/import d'une séance en JSON (avec validation)
+- [x] Raccourci Siri via actions URL (`?action=start&prog=A`)
+- [x] Écran de synthèse en fin de séance (durée totale, nombre d'étapes)
+- [x] v1.1 : split du monolithe, PWA offline (manifest + sw), persistance localStorage, wake lock, vibration, grille d'onglets, dossier `context/`
 
-## À venir (par ordre de priorité)
+## Non fait (volontairement)
 
-- [ ] Historique des séances terminées (date + programme, stocké en localStorage)
-- [ ] Mode sombre/clair (préférence système via `prefers-color-scheme`)
-- [ ] Édition des temps de repos/travail par programme sans toucher au code
-- [ ] Export/import de la configuration (JSON)
-- [ ] Raccourci Siri / raccourci iOS pour démarrer la séance en cours
-- [ ] Écran de synthèse en fin de séance (temps total, étapes faites)
+- ~~Historique des séances terminées~~ — retiré de la roadmap (pas prioritaire pour l'usage)
 
-## Non prévu
+## À y réfléchir
 
-- Backend, comptes utilisateurs, synchro multi-appareils (hors scope usage perso).
+- [ ] Intégration à l'app Santé (HealthKit) — voir l'analyse dans `decisions.md` : impossible nativement depuis une PWA, faisable seulement via un raccourci Shortcuts "Ajouter un entraînement"
+
+## Idées futures
+
+- [ ] Personnalisation complète des programmes (création de séances custom dans l'UI)

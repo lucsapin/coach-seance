@@ -15,7 +15,7 @@
   </head>
   <body>
     <div class="app">
-      <div class="tabs">
+      <div class="tabs" id="tabs">
         <button class="tab active" data-prog="A">A · KB + PDC</button>
         <button class="tab" data-prog="B">B · KB + PDC</button>
         <button class="tab" data-prog="C">Poids du corps</button>
@@ -43,6 +43,38 @@
         <div class="row-toggles">
           <button id="btnAuto">⚡ Enchaînement auto ON</button>
           <button id="btnSound">🔊 Bips ON</button>
+          <button id="btnTheme">🌓 Thème : auto</button>
+          <button id="btnSettings">⚙️ Réglages</button>
+        </div>
+      </div>
+
+      <div class="card" id="settingsCard" hidden>
+        <div class="block-label">Réglages</div>
+        <label class="setting-row">Temps de travail par défaut (s)
+          <input type="number" id="inpWork" min="5" max="600" step="5" />
+        </label>
+        <label class="setting-row">Temps de repos par défaut (s)
+          <input type="number" id="inpRest" min="5" max="600" step="5" />
+        </label>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnResetTimings">Défaut (40/45)</button>
+          <button class="btn btn-primary" id="btnSaveTimings">Enregistrer</button>
+        </div>
+        <div class="btn-row" style="margin-top: 10px;">
+          <button class="btn btn-ghost" id="btnExport">⬇ Exporter la séance</button>
+          <button class="btn btn-ghost" id="btnImport">⬆ Importer une séance</button>
+        </div>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden />
+      </div>
+    </div>
+
+    <div class="overlay" id="summaryOverlay" hidden>
+      <div class="card summary">
+        <div class="block-label">Séance terminée 🎉</div>
+        <div class="summary-stats" id="summaryStats"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnCloseSummary">Fermer</button>
+          <button class="btn btn-primary" id="btnRestart">Recommencer</button>
         </div>
       </div>
     </div>

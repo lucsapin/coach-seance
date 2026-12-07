@@ -7,9 +7,9 @@ function pair(block, n, aName, aDetail, bName, bDetail, restSec) {
   const steps = [];
   for (let i = 1; i <= n; i++) {
     const serie = n > 1 ? "Série " + i + " - " : "";
-    steps.push({ block, name: aName, detail: serie + aDetail, kind: "work", seconds: window.WORK });
-    steps.push({ block, name: bName, detail: serie + bDetail, kind: "work", seconds: window.WORK });
-    if (i < n) steps.push({ block, name: "Repos superset", detail: restSec + " s", kind: "rest", seconds: restSec });
+    steps.push({ block, name: aName, detail: serie + aDetail, kind: "work", seconds: window.WORK, timed: "work" });
+    steps.push({ block, name: bName, detail: serie + bDetail, kind: "work", seconds: window.WORK, timed: "work" });
+    if (i < n) steps.push({ block, name: "Repos superset", detail: restSec + " s", kind: "rest", seconds: restSec, timed: "rest" });
   }
   return steps;
 }

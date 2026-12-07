@@ -21,6 +21,21 @@ Format : supersets alternés, 30 min par séance, 2x/semaine.
 - Écran qui reste allumé pendant le chrono (wake lock)
 - Progression et options sauvegardées localement (localStorage)
 - PWA installable, fonctionnelle hors ligne (service worker)
+- Mode sombre / clair (suit le système, bascule manuelle dans ⚙️ Réglages)
+- Temps de travail / repos éditables dans ⚙️ Réglages
+- Export / import d'une séance en JSON (⚙️ Réglages)
+- Écran de synthèse en fin de séance (durée totale, nombre d'étapes)
+
+## Raccourci Siri
+
+Ouvrir l'app Shortcuts → nouveau raccourci → action « Ouvrir une URL » avec :
+
+```
+https://lucsapin.github.io/coach-seance/?action=start&prog=A
+```
+
+Actions disponibles : `start`, `pause`, `next` ; paramètre `prog` = A à E.
+Dire « Dis Siri, lance ma séance » au raccourci nommé ainsi.
 
 ## Structure
 

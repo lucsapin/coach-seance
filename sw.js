@@ -1,5 +1,5 @@
 // Service worker : cache l'app shell au premier chargement, puis cache-first.
-const CACHE = "coach-seance-v1";
+const CACHE = "coach-seance-v2";
 const SHELL = [
   "./",
   "./index.html",

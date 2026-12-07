@@ -27,6 +27,18 @@ sans valeur.
 **Pourquoi** : à la salle, l'écran qui s'éteint mid-série est le pire défaut d'une
 app de chrono. `navigator.vibrate` est un fallback utile quand le son est coupé.
 
+## 2025-12 — Intégration à l'app Santé : analyse (pas d'implémentation)
+
+**Décision** : ne PAS intégrer HealthKit directement, documenter seulement.
+**Pourquoi** : HealthKit est une API native Swift/Objective-C. Une PWA ne peut ni
+lire ni écrire dans l'app Santé (aucune API web équivalente, Apple ne l'expose pas
+au navigateur). Les seules voies possibles depuis le web :
+1. Un **raccourci Shortcuts** « Ajouter un entraînement » déclenché manuellement
+   (ou via l'URL `?action=...`) après la séance — contournement acceptable.
+2. Une **vraie app native** (SwiftUI + HealthKit) qui partagerait les données —
+   hors scope du projet 100 % statique.
+**Recommandation** : rester sur l'option 1 si le besoin se confirme.
+
 ## 2025-12 — Dossier `context/`
 
 **Décision** : centraliser contexte, roadmap et décisions dans `context/` plutôt
